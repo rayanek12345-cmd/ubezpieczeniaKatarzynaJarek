@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ubezpieczenia Katarzyna Jarek | Agencja Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Montserrat:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* --- ZMIENNE KOLORYSTYCZNE PREMIUM (DARK / LIGHT MODE) --- */
+        :root {
+            /* Stałe kolory akcentowe */
+            --navy-solid: #0B132B;
+            --gold: #C5A059;
+            --gold-light: #E8D3A2;
+            
+            /* Kolory dynamiczne - domyślnie Jasny Motyw */
+            --bg-main: #FBFBFB;
+            --bg-card: #FFFFFF;
+            --text-h: #0B132B; /* Nagłówki */
+            --text-p: #333333; /* Tekst zwykły */
+            --text-muted: #666666;
+            --border-color: #eaeaea;
+            --header-bg: rgba(255, 255, 255, 0.95);
+            --nav-link: #0B132B;
+            --input-bg: #f8fafc;
+            --shadow-color: rgba(0,0,0,0.05);
+        }
+
+        /* Kolory dynamiczne - Ciemny Motyw */
+        body.dark-theme {
+            --bg-main: #070B19; /* Bardzo ciemny granat/czerń */
+            --bg-card: #121A30; /* Lekko jaśniejsze karty */
+            --text-h: #FBFBFB;
+            --text-p: #D1D5DB;
+            --text-muted: #9CA3AF;
+            --border-color: #1F2947;
+            --header-bg: rgba(7, 11, 25, 0.95);
+            --nav-link: #FBFBFB;
+            --input-bg: #0B132B;
+            --shadow-color: rgba(0,0,0,0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; line-height: 1.6; color: var(--text-p); background-color: var(--bg-main); overflow-x: hidden; transition: background-color 0.4s ease, color 0.4s ease; }
+        h1, h2, h3, h4, h5 { font-family: 'Montserrat', sans-serif; color: var(--text-h); transition: color 0.4s ease; }
+        html { scroll-behavior: smooth; }
+
+        /* --- ANIMACJE NA SCROLL --- */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- NAWIGACJA --- */
+        header { background: var(--header-bg); backdrop-filter: blur(10px); padding: 15px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 4px 30px var(--shadow-color); border-bottom: 1px solid rgba(197, 160, 89, 0.2); transition: background-color 0.4s ease; }
+        nav { display: flex; justify-content: space-between; align-items: center; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .logo-img { height: 50px; width: auto; display: block; }
+        nav ul { list-style: none; display: flex; align-items: center; }
+        nav ul li { margin-left: 30px; }
+        nav ul li a { color: var(--nav-link); text-decoration: none; font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 1px; transition: color 0.3s; }
+        nav ul li a:hover { color: var(--gold); }
+        .nav-btn { background: var(--gold); color: #fff !important; padding: 10px 24px; border-radius: 30px; font-weight: 700; box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3); }
+        .nav-btn:hover { background: #b08d4b; transform: translateY(-2px); box-shadow: 0 15px 25px rgba(197, 160, 89, 0.4); }
+
+        /* Przycisk Dark Mode */
+        .theme-toggle-btn { background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--nav-link); margin-left: 15px; transition: transform 0.3s; }
+        .theme-toggle-btn:hover { transform: scale(1.1); }
+
+        /* --- HERO BANNER --- */
+        .hero-wrapper {
+            background-image: linear-gradient(135deg, rgba(11, 19, 43, 0.95) 0%, rgba(28, 37, 65, 0.85) 100%), url('img/hero-bg.jpg');
+            background-size: cover; background-position: center; background-attachment: fixed; padding: 120px 20px 160px; position: relative;
+        }
+        .hero-container { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 60px; }
+        .hero-text { flex: 1; color: #fff; }
+        .hero-text h2 { color: #fff; font-size: 4rem; margin-bottom: 20px; font-weight: 800; line-height: 1.1; letter-spacing: -1px; }
+        .hero-text h2 span { color: var(--gold); }
+        .hero-text p { font-size: 1.25rem; color: #E0E0E0; margin-bottom: 40px; font-weight: 300; line-height: 1.8; max-width: 550px; }
+        
+        .hero-action-box {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px; border-radius: 20px; box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3); flex: 0 0 420px; text-align: center; color: #fff;
+        }
+        .hero-action-box h3 { color: #fff; font-size: 1.6rem; margin-bottom: 15px; font-weight: 700; }
+        .hero-action-box p { color: #ddd; font-size: 1rem; margin-bottom: 30px; font-weight: 300; }
+        .btn-gold {
+            display: inline-block; width: 100%; background: var(--gold); color: #fff; padding: 18px; border-radius: 12px;
+            text-decoration: none; font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: 1px;
+            transition: all 0.3s; border: none; cursor: pointer; box-shadow: 0 10px 20px rgba(197, 160, 89, 0.3); text-align: center;
+        }
+        .btn-gold:hover { background: #b08d4b; transform: translateY(-3px); box-shadow: 0 15px 30px rgba(197, 160, 89, 0.5); }
+
+        /* --- STATYSTYKI --- */
+        .stats-container { max-width: 1000px; margin: -60px auto 60px; background: var(--bg-card); border-radius: 20px; box-shadow: 0 20px 40px var(--shadow-color); display: flex; justify-content: space-around; padding: 40px 20px; position: relative; z-index: 10; border: 1px solid var(--border-color); transition: background-color 0.4s, border-color 0.4s; }
+        .stat-item { text-align: center; padding: 0 20px; border-right: 1px solid var(--border-color); flex: 1; transition: border-color 0.4s; }
+        .stat-item:last-child { border-right: none; }
+        .stat-num { font-size: 3rem; color: var(--text-h); font-weight: 800; line-height: 1; margin-bottom: 5px; transition: color 0.4s; }
+        .stat-num span { color: var(--gold); }
+        .stat-label { font-size: 0.95rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; transition: color 0.4s; }
+
+        /* --- KALKULATOR OC --- */
+        .calculator-wrapper { max-width: 900px; margin: 100px auto; padding: 0 20px; }
+        .calc-box { background: var(--bg-card); border-radius: 24px; padding: 40px; box-shadow: 0 20px 50px var(--shadow-color); border: 1px solid var(--border-color); transition: all 0.4s ease; }
+        .calc-group { margin-bottom: 25px; }
+        .calc-group label { display: block; font-weight: 700; color: var(--text-h); margin-bottom: 10px; font-size: 1.1rem; transition: color 0.4s; }
+        .calc-select { width: 100%; padding: 15px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 1rem; color: var(--text-p); font-family: 'Inter', sans-serif; outline: none; transition: all 0.3s; background: var(--input-bg); cursor: pointer; }
+        .calc-select:focus { border-color: var(--gold); }
+        .calc-result-box { margin-top: 30px; padding: 25px; background: rgba(197, 160, 89, 0.05); border-radius: 12px; text-align: center; border: 1px dashed var(--gold); display: none; animation: fadeIn 0.5s; }
+        .calc-result-box h4 { font-size: 1.8rem; color: var(--text-h); margin-bottom: 10px; transition: color 0.4s;}
+        .calc-result-box span { color: var(--gold); font-weight: 900; font-size: 2.2rem; }
+        .calc-result-box p { color: var(--text-muted); font-size: 0.95rem; transition: color 0.4s;}
+
+        /* --- DEDYKOWANA SEKCJA KOMUNIKACYJNE --- */
+        .car-insurance-promo { max-width: 1200px; margin: 100px auto; display: flex; gap: 60px; align-items: center; padding: 0 20px; }
+        .car-img-wrapper { flex: 1; position: relative; }
+        .car-img-wrapper img { width: 100%; border-radius: 24px; box-shadow: 0 30px 60px var(--shadow-color); display: block; }
+        .car-img-badge { position: absolute; bottom: -20px; right: -20px; background: var(--navy-solid); color: #fff; padding: 20px 30px; border-radius: 16px; box-shadow: 0 15px 30px rgba(0,0,0,0.2); font-family: 'Montserrat', sans-serif; font-weight: 700; border: 2px solid var(--gold); }
+        .car-info-wrapper { flex: 1; }
+        .car-info-wrapper h2 { font-size: 2.8rem; margin-bottom: 20px; line-height: 1.2; letter-spacing: -0.5px; }
+        .car-info-wrapper p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 30px; transition: color 0.4s;}
+        .info-list { list-style: none; }
+        .info-list li { margin-bottom: 20px; display: flex; align-items: flex-start; gap: 15px; }
+        .info-list-icon { background: rgba(197, 160, 89, 0.15); color: var(--gold); border-radius: 50%; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; font-weight: bold; flex-shrink: 0; font-size: 1.2rem; }
+        .info-list-text strong { color: var(--text-h); font-size: 1.1rem; display: block; margin-bottom: 3px; transition: color 0.4s;}
+
+        /* --- OFERTA (ZAKŁADKI & BENTO GRID) --- */
+        .section-title { text-align: center; margin-top: 100px; font-size: 2.8rem; font-weight: 800; padding: 0 20px; letter-spacing: -0.5px; }
+        .section-subtitle { text-align: center; color: var(--gold); font-size: 1.1rem; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 40px; }
+        
+        .tabs-nav { display: flex; justify-content: center; gap: 15px; margin-bottom: 50px; padding: 0 20px; flex-wrap: wrap; }
+        .tab-btn { background: transparent; border: 2px solid var(--border-color); color: var(--text-h); padding: 12px 30px; border-radius: 30px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s ease; font-family: 'Montserrat', sans-serif; }
+        .tab-btn:hover { background: var(--bg-card); }
+        .tab-btn.active { background: var(--gold); color: #fff; border-color: var(--gold); box-shadow: 0 10px 20px rgba(197, 160, 89, 0.2); }
+
+        .tab-content { display: none; max-width: 1200px; margin: 0 auto; padding: 0 20px; animation: fadeIn 0.5s; }
+        .tab-content.active { display: grid; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .bento-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 280px; gap: 25px; }
+        .bento-card { background: var(--bg-card); border-radius: 24px; overflow: hidden; position: relative; box-shadow: 0 10px 30px var(--shadow-color); transition: all 0.4s ease; cursor: pointer; }
+        .bento-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(197, 160, 89, 0.2); }
+        .bento-large { grid-column: span 2; grid-row: span 2; }
+        .bento-tall { grid-row: span 2; }
+        .bento-wide { grid-column: span 2; }
+
+        .bento-img { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.7s; }
+        .bento-card:hover .bento-img { transform: scale(1.05); }
+        .bento-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(7,11,25,0.95) 0%, rgba(7,11,25,0.4) 50%, transparent 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 35px; }
+        
+        .bento-icon { background: var(--gold); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .bento-overlay h3 { color: #fff; font-size: 1.8rem; margin-bottom: 10px; font-weight: 700; }
+        .bento-overlay p { color: #ddd; font-size: 1rem; margin-bottom: 0; line-height: 1.5; opacity: 0.9; }
+
+        /* --- DLACZEGO MY (ZAWSZE CIEMNE - EFEKT PREMIUM) --- */
+        .benefits-section { background: var(--navy-solid); padding: 100px 20px; margin-top: 100px; color: #fff; }
+        .benefits-section .section-title { color: #fff; margin-top: 0; }
+        .benefits-grid { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; }
+        .benefit-item { background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); padding: 40px 30px; border-radius: 20px; transition: all 0.3s; }
+        .benefit-item:hover { background: rgba(255,255,255,0.08); border-color: var(--gold); transform: translateY(-5px); }
+        .benefit-item i { font-size: 35px; color: var(--gold); margin-bottom: 20px; display: block; }
+        .benefit-item h4 { color: #fff; font-size: 1.3rem; margin-bottom: 15px; }
+
+        /* --- BAZA WIEDZY (FAQ + SŁOWNICZEK) --- */
+        .faq-section { max-width: 1000px; margin: 100px auto; padding: 0 20px; }
+        .accordion-item { background: var(--bg-card); border: 1px solid var(--border-color); margin-bottom: 15px; border-radius: 12px; overflow: hidden; transition: all 0.4s; }
+        .accordion-header { width: 100%; text-align: left; padding: 25px 30px; background: var(--bg-card); border: none; font-size: 1.1rem; font-weight: 700; color: var(--text-h); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: 'Montserrat', sans-serif; transition: all 0.3s; }
+        .accordion-header:hover { color: var(--gold); }
+        .accordion-header span { font-size: 1.5rem; color: var(--gold); transition: transform 0.3s; }
+        .accordion-header.active span { transform: rotate(45deg); }
+        .accordion-content { padding: 0 30px; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: var(--bg-card); }
+        .accordion-content p { padding-bottom: 25px; color: var(--text-muted); transition: color 0.4s; }
+
+        /* --- PARTNERZY LOGA --- */
+        .partners-container { padding: 60px 20px 100px; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .partners { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 40px; }
+        .partner-item { 
+            background: var(--bg-card); border-radius: 16px; box-shadow: 0 5px 20px var(--shadow-color); border: 1px solid var(--border-color); 
+            display: flex; align-items: center; justify-content: center; width: 160px; height: 90px; transition: all 0.4s; padding: 15px;
+        }
+        .partner-item:hover { border-color: var(--gold); box-shadow: 0 10px 25px rgba(197, 160, 89, 0.15); transform: translateY(-5px); }
+        .partner-logo { max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(100%); opacity: 0.7; transition: all 0.3s; }
+        .partner-item:hover .partner-logo { filter: grayscale(0%); opacity: 1; }
+
+        /* --- STOPKA (ZAWSZE CIEMNA) --- */
+        footer { background: #050813; color: #fff; text-align: center; padding: 80px 20px 60px; position: relative; }
+        footer::before { content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 100px; height: 4px; background: var(--gold); }
+        footer h3 { margin-bottom: 25px; font-size: 2.5rem; color: #fff; }
+        footer p { margin-bottom: 15px; color: #a0aec0; font-size: 1.1rem; }
+        footer a { color: var(--gold); text-decoration: none; font-weight: 700; font-size: 1.2rem; transition: color 0.3s; }
+        .copy { margin-top: 60px; font-size: 0.9rem; color: #4a5568; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px; }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero-container { flex-direction: column; text-align: center; }
+            .bento-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 250px; }
+            .bento-large, .bento-tall, .bento-wide { grid-column: span 1; grid-row: span 1; }
+            .bento-large { grid-column: span 2; grid-row: span 2; }
+            .stats-container { flex-direction: column; gap: 30px; margin-top: 40px; }
+            .stat-item { border-right: none; border-bottom: 1px solid var(--border-color); padding-bottom: 30px; }
+            .car-insurance-promo { flex-direction: column; text-align: center; }
+            .car-img-badge { right: 20px; bottom: 20px; }
+            .info-list li { text-align: left; }
+        }
+        @media (max-width: 768px) {
+            nav { flex-direction: column; padding: 15px; gap: 15px; }
+            nav ul { flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 10px; }
+            .theme-toggle-btn { position: absolute; top: 25px; right: 20px; } /* Na telefonie wyciągamy przycisk motywu w róg */
+            .bento-grid { grid-template-columns: 1fr; grid-auto-rows: 250px; }
+            .bento-large, .bento-tall, .bento-wide { grid-column: span 1; grid-row: span 1; }
+            .hero-action-box { width: 100%; flex: auto; padding: 30px 20px; }
+        }
+
+        /* --- BOT & COOKIES (ZOPTYMALIZOWANE DO DARK MODE) --- */
+        .cookie-banner { position: fixed; bottom: 0; left: 0; right: 0; background: var(--navy-solid); color: #fff; padding: 15px 25px; display: none; justify-content: space-between; align-items: center; z-index: 9999999; border-top: 2px solid var(--gold); flex-wrap: wrap; gap: 15px; }
+        .cookie-btn { background: var(--gold); color: #fff; border: none; padding: 10px 24px; border-radius: 6px; font-weight: 700; cursor: pointer; transition: all 0.3s; }
+        .ubezp-status-dot { width: 8px; height: 8px; background-color: #2ecc71; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); }
+        .ubezp-status-dot.online { animation: ubezpPulse 1.6s infinite; }
+        .ubezp-status-dot.offline { background-color: #e67e22; box-shadow: none; animation: none; }
+        @keyframes ubezpPulse { 0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7); } 70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(46, 204, 113, 0); } 100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(46, 204, 113, 0); } }
+        
+        .ubezp-notification-bubble { position: absolute; bottom: 75px; right: 0; width: 280px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 15px; box-shadow: 0 10px 30px var(--shadow-color); z-index: 99999; border-left: 4px solid var(--gold); transition: background 0.4s; color: var(--text-p);}
+        
+        .ubezp-copy-toast { position: absolute; top: 60px; left: 50%; transform: translateX(-50%); background: var(--navy-solid); color: var(--gold); padding: 8px 16px; border-radius: 30px; font-size: 0.85rem; font-weight: bold; z-index: 999999; border: 1px solid var(--gold); }
+        .ubezp-copyable-phone { color: var(--gold); text-decoration: none; font-weight: bold; cursor: pointer; border-bottom: 1px dashed var(--gold); }
+
+        /* Wnętrze Czatu */
+        #ubezp-chat-window { background: var(--bg-card); border: 1px solid var(--border-color); }
+        #ubezp-chat-box { background: var(--bg-main); }
+        .chat-input-area { background: var(--bg-card); border-top: 1px solid var(--border-color); }
+        #ubezp-user-input { background: transparent; color: var(--text-p); }
+        .bot-msg { background: var(--bg-card); color: var(--text-p); border: 1px solid var(--border-color); }
+        .user-msg { background: var(--gold); color: #fff; }
+        .quick-reply-btn { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-h); }
+    </style>
+</head>
+<body>
+    
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+    </script>
+
+    <header>
+        <nav>
+            <div class="logo-container">
+                <h1 style="color:var(--text-h); font-size:1.6rem; font-weight: 800; letter-spacing:-1px; transition: color 0.4s;">KJ <span style="color:var(--gold)">Ubezpieczenia</span></h1>
+            </div>
+            <ul>
+                <li><a href="#komunikacyjne-info">Komunikacyjne</a></li>
+                <li><a href="#oferta">Oferta</a></li>
+                <li><a href="#faq">Baza Wiedzy</a></li>
+                <li><a href="#kontakt" class="nav-btn">Kontakt</a></li>
+                <li>
+                    <button id="theme-toggle" class="theme-toggle-btn" onclick="toggleTheme()" title="Zmień motyw">🌙</button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero-wrapper">
+        <div class="hero-container reveal">
+            <div class="hero-text">
+                <h2>Bezpieczeństwo,<br>na które <span>zasługujesz.</span></h2>
+                <p>Profesjonalne doradztwo majątkowe, firmowe i życiowe. Zapewniamy kompleksową ochronę najcenniejszych aspektów Twojego życia i biznesu.</p>
+            </div>
+            <div class="hero-action-box">
+                <h3>Osobisty Doradca</h3>
+                <p>Oszczędź czas i pieniądze. Pozwól, że znajdę dla Ciebie najtańszą i najbardziej prestiżową ofertę na rynku.</p>
+                <a href="#kontakt" class="btn-gold">Zadzwoń do nas</a>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-container reveal">
+        <div class="stat-item"><div class="stat-num" data-target="12">0</div><div class="stat-label">Towarzystw partnerskich</div></div>
+        <div class="stat-item"><div class="stat-num" data-target="3">0<span>min</span></div><div class="stat-label">Czas do wyceny</div></div>
+        <div class="stat-item"><div class="stat-num" data-target="100">0<span>%</span></div><div class="stat-label">Gwarancji satysfakcji</div></div>
+    </div>
+
+    <section class="calculator-wrapper reveal" id="kalkulator">
+        <h2 class="section-title" style="margin-top: 0;">Symulator Składki OC</h2>
+        <p class="section-subtitle" style="margin-bottom: 40px;">Sprawdź szacunkowy koszt swojej polisy na podstawie ryzyka</p>
+        
+        <div class="calc-box">
+            <div class="calc-group">
+                <label>1. Wiek i doświadczenie kierowcy</label>
+                <select id="calc-driver" class="calc-select">
+                    <option value="2.5">Młody kierowca (prawo jazdy poniżej 3 lat / wysokie ryzyko)</option>
+                    <option value="1.2">Doświadczony kierowca (np. 10 lat prawa jazdy)</option>
+                    <option value="0.7">Bardzo doświadczony (prawo jazdy od np. 1999 r. / bezpieczny profil)</option>
+                </select>
+            </div>
+            
+            <div class="calc-group">
+                <label>2. Wiek i rodzaj pojazdu</label>
+                <select id="calc-car" class="calc-select">
+                    <option value="1.5">Nowe auto z salonu (wysoka wartość, silnik dużej pojemności)</option>
+                    <option value="1.0">Auto standardowe (wiek 5-15 lat)</option>
+                    <option value="0.8">Stary samochód (np. rocznik 1999, mała pojemność silnika)</option>
+                </select>
+            </div>
+
+            <button onclick="calculateOC()" class="btn-gold" style="margin-top: 15px;">Pokaż Szacowaną Cenę</button>
+            
+            <div id="calc-result" class="calc-result-box">
+                <h4 id="calc-loading">Przeliczanie w oparciu o algorytmy...</h4>
+                <div id="calc-final" style="display: none;">
+                    <h4>Szacowana składka roczna OC: <br><span id="calc-price">0</span> zł</h4>
+                    <p style="margin-top: 15px;"><strong>Zauważ różnicę!</strong> Nowe auto młodego kierowcy zapłaci drastycznie więcej niż stara osobówka w rękach doświadczonego weterana szos.<br><br>Każda oferta zależy od kodów zniżkowych i Twojej historii ubezpieczenia. <a href="#kontakt" style="color:var(--text-h); font-weight:700;">Zadzwoń po twardą ofertę!</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="car-insurance-promo reveal" id="komunikacyjne-info">
+        <div class="car-img-wrapper">
+            <img src="img/promo-auto.jpg" alt="Ubezpieczenia Komunikacyjne" onerror="this.src='https://via.placeholder.com/800x500?text=Dodaj+promo-auto.jpg+do+folderu+img'">
+            <div class="car-img-badge">Ochrona 360°</div>
+        </div>
+        <div class="car-info-wrapper">
+            <h2>Ubezpieczenia Komunikacyjne <span style="color: var(--gold);">Premium</span></h2>
+            <p>Nie kupuj kota w worku. Dobra polisa to taka, która realnie chroni Twój portfel w momencie wypadku. Zobacz, co gwarantujemy w naszych pakietach:</p>
+            
+            <ul class="info-list">
+                <li>
+                    <div class="info-list-icon">✓</div>
+                    <div class="info-list-text">
+                        <strong>Auto Casco (AC) All Risk</strong>
+                        Pełna ochrona od WSZYSTKICH ryzyk, w tym zjawisk pogodowych, wandalizmu i kradzieży. Możliwość naprawy auta w Autoryzowanych Stacjach Obsługi (ASO) przy użyciu tylko oryginalnych części.
+                    </div>
+                </li>
+                <li>
+                    <div class="info-list-icon">✓</div>
+                    <div class="info-list-text">
+                        <strong>Assistance VIP</strong>
+                        Zepsute auto w drodze na wakacje? Zapewniamy holowanie bez limitu kilometrów w Polsce i całej Europie, auto zastępcze tej samej klasy na cały czas naprawy oraz hotel dla Ciebie i pasażerów.
+                    </div>
+                </li>
+                <li>
+                    <div class="info-list-icon">✓</div>
+                    <div class="info-list-text">
+                        <strong>Gwarancja Utrzymania Zniżek</strong>
+                        Boisz się, że po małej stłuczce Twoja składka wystrzeli w kosmos? Dodajemy klauzulę ochrony zniżek, dzięki której pierwsza szkoda w roku nie wpływa na cenę odnowienia umowy.
+                    </div>
+                </li>
+            </ul>
+            <a href="#kontakt" class="btn-gold" style="display: inline-block; width: auto; padding: 15px 30px; margin-top: 20px;">Wyceń pakiet komunikacyjny</a>
+        </div>
+    </section>
+
+    <section id="oferta" style="padding-bottom: 60px;">
+        <h2 class="section-title reveal">Poznaj resztę oferty</h2>
+        <p class="section-subtitle reveal">Dopasowana do Twoich potrzeb</p>
+
+        <div class="tabs-nav reveal">
+            <button class="tab-btn active" onclick="openTab(event, 'tab-indywidualny')">Dla Ciebie</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-firma')">Dla Biznesu</button>
+            <button class="tab-btn" onclick="openTab(event, 'tab-rolnik')">Dla Rolnika</button>
+        </div>
+
+        <div id="tab-indywidualny" class="tab-content bento-grid active">
+            <div class="bento-card bento-large">
+                <div class="bento-img" style="background-image: url('img/bento-auto.jpg');"></div>
+                <div class="bento-overlay">
+                    <div class="bento-icon">🚗</div>
+                    <h3>Komunikacyjne Premium</h3>
+                    <p>Pełen pakiet OC, AC z ochroną utraty wartości (GAP) oraz Assistance VIP działające w całej Europie. Chronimy Twój kapitał na drodze.</p>
+                </div>
+            </div>
+            <div class="bento-card bento-tall">
+                <div class="bento-img" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="bento-overlay">
+                    <div class="bento-icon">🏡</div>
+                    <h3>Domy i Wille</h3>
+                    <p>Zabezpiecz mury, luksusowe wyposażenie, pompy ciepła i cenne przedmioty przed pożarem, zalaniem i kradzieżą z włamaniem.</p>
+                </div>
+            </div>
+            <div class="bento-card">
+                <div class="bento-img" style="background-image: url('https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="bento-overlay">
+                    <div class="bento-icon">💎</div>
+                    <h3>Na Życie i Zdrowie</h3>
+                    <p>Prywatna opieka medyczna i zabezpieczenie przyszłości.</p>
+                </div>
+            </div>
+            <div class="bento-card">
+                <div class="bento-img" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="bento-overlay">
+                    <div class="bento-icon">🎓</div>
+                    <h3>Szkolne NNW</h3>
+                    <p>Wysokie wypłaty za urazy dla dzieci w szkole i na wakacjach.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-firma" class="tab-content bento-grid">
+            <div class="bento-card bento-wide">
+                <div class="bento-img" style="background-image: url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80');"></div>
+                <div class="bento-overlay">
+                    <div class="bento-icon">🏢</div>
+                    <h3>Majątek Firmowy</h3>
+                    <p>Ubezpieczenie budynków, maszyn i towaru na preferencyjnych warunkach.</p>
+                </div>
+            </div>
+            <div class="bento-card">
+                <div class="bento-img" style="background-image: url('https://images.unsplash.com/photo-1556761175-5973dc0f32d7?auto=format&fit=crop&w=600&q=80');"></div>
+                <div class="bento-overlay">
+                    <div class="bento-icon">⚖️</div>
+                    <h3>OC Zawodowe</h3>
+                    <p>Ochrona przed błędami w sztuce i roszczeniami klientów.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-rolnik" class="tab-content bento-grid">
+            <div class="bento-card bento-large">
+                <div class="bento-img" style="background-image: url('img/bento-rolnik.jpg');"></div>
+                <div class="bento-overlay">
+                    <div class="bento-icon">🌾</div>
+                    <h3>Nowoczesne Gospodarstwa</h3>
+                    <p>Obowiązkowe OC rolnika, pełna ochrona budynków, sprzętu i dotowanych upraw.</p>
+                </div>
+            </div>
+            <div class="bento-card">
+                <div class="bento-img" style="background-image: url('img/bento-maszyny.jpg');"></div>
+                <div class="bento-overlay">
+                    <div class="bento-icon">🚜</div>
+                    <h3>Maszyny Rolnicze</h3>
+                    <p>Pakiety AC dla ciągników, chroniące przed awarią i pożarem.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section reveal" id="faq" style="max-width: 1000px;">
+        <h2 class="section-title" style="margin-top: 0; font-size: 2.8rem;">Baza wiedzy</h2>
+        <p class="section-subtitle" style="margin-bottom: 50px;">Eksperckie porady i słowniczek pojęć</p>
+
+        <h3 style="margin-bottom: 20px; font-size: 1.5rem; color: var(--text-h); transition: color 0.4s;">Najczęstsze pytania (FAQ)</h3>
+        <div class="accordion" style="margin-bottom: 60px;">
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">Czy polisa przedłuży się automatycznie? <span>+</span></button>
+                <div class="accordion-content">
+                    <p style="margin-top: 15px;">Obowiązkowe ubezpieczenie OC komunikacyjne oraz OC rolnika co do zasady odnawia się automatycznie (z pewnymi wyjątkami). Jednak polisy dobrowolne, takie jak Auto Casco (AC), ubezpieczenie domu, życia czy firmy, <strong>wygasają o północy ostatniego dnia</strong>. Dlatego tak ważne jest posiadanie agenta, który pilnuje terminów za Ciebie.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">Mam stłuczkę nie z mojej winy. Co robić? <span>+</span></button>
+                <div class="accordion-content">
+                    <p style="margin-top: 15px;">Dzięki systemowi Bezpośredniej Likwidacji Szkód (BLS), nie musisz dzwonić do nieznanej firmy sprawcy. Zgłaszasz wypadek u nas, my wyceniamy i wypłacamy odszkodowanie (lub naprawiamy auto), a koszty rozliczamy ze sprawcą w tle, bez Twojego udziału. Oszczędzasz nerwy i czas.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">Czy ubezpieczenie domu obejmuje rzeczy w piwnicy? <span>+</span></button>
+                <div class="accordion-content">
+                    <p style="margin-top: 15px;">Tak, dobra polisa majątkowa chroni tzw. ruchomości domowe również w pomieszczeniach przynależnych, takich jak piwnica, strych czy garaż. Należy jednak pamiętać, że firmy mają określone limity wypłat i wymagają, aby pomieszczenie było zamknięte na kłódkę lub zamek.</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 style="margin-bottom: 20px; font-size: 1.5rem; color: var(--text-h); transition: color 0.4s;">Słowniczek trudnych pojęć</h3>
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">Ubezpieczenie GAP <span>+</span></button>
+                <div class="accordion-content">
+                    <p style="margin-top: 15px;">Ubezpieczenie straty finansowej. Jeśli Twoje auto zostanie skradzione lub zniszczone (szkoda całkowita), zwykłe AC wypłaci tylko aktualną wartość rynkową pojazdu. GAP dopłaci różnicę między tą kwotą, a ceną z faktury zakupu. To absolutnie niezbędne przy autach nowych, w leasingu i na kredyt.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">Franszyza redukcyjna (Udział własny) <span>+</span></button>
+                <div class="accordion-content">
+                    <p style="margin-top: 15px;">Kwota (lub procent), o którą ubezpieczyciel pomniejszy Twoje odszkodowanie. Przykładowo, przy udziale własnym 500 zł i szkodzie na 5000 zł, firma wypłaci Ci 4500 zł. Wykupienie opcji "zniesienia udziału własnego" nieznacznie podnosi składkę, ale gwarantuje pełną wypłatę w razie problemów.</p>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header" onclick="toggleAccordion(this)">Suma Gwarancyjna a Suma Ubezpieczenia <span>+</span></button>
+                <div class="accordion-content">
+                    <p style="margin-top: 15px;"><strong>Suma ubezpieczenia</strong> dotyczy polis dobrowolnych (np. AC, dom) i jest to maksymalna kwota wypłaty, która powinna odpowiadać faktycznej wartości Twojego mienia. <strong>Suma gwarancyjna</strong> dotyczy obowiązkowego OC (np. na auto) i jest to odgórnie ustalony, potężny limit (w milionach euro) do którego ubezpieczyciel pokrywa szkody wyrządzone innym.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="partners-container reveal">
+        <h2 class="section-title" style="margin-top: 0; font-size: 2rem;">Gwarancja wypłacalności</h2>
+        <p class="section-subtitle">Współpracujemy wyłącznie ze sprawdzonymi firmami.</p>
+        
+        <section class="partners">
+            <div class="partner-item"><img src="img/pzu.png" alt="PZU" class="partner-logo" onerror="this.style.display='none'; this.parentNode.innerText='PZU';"></div>
+            <div class="partner-item"><img src="img/wiener.png" alt="Wiener" class="partner-logo" onerror="this.style.display='none'; this.parentNode.innerText='WIENER';"></div>
+            <div class="partner-item"><img src="img/warta.png" alt="Warta" class="partner-logo" onerror="this.style.display='none'; this.parentNode.innerText='WARTA';"></div>
+            <div class="partner-item"><img src="img/hestia.png" alt="Ergo Hestia" class="partner-logo" onerror="this.style.display='none'; this.parentNode.innerText='ERGO HESTIA';"></div>
+            <div class="partner-item"><img src="img/generali.png" alt="Generali" class="partner-logo" onerror="this.style.display='none'; this.parentNode.innerText='GENERALI';"></div>
+            <div class="partner-item"><img src="img/allianz.png" alt="Allianz" class="partner-logo" onerror="this.style.display='none'; this.parentNode.innerText='ALLIANZ';"></div>
+            <div class="partner-item"><img src="img/uniqa.png" alt="Uniqa" class="partner-logo" onerror="this.style.display='none'; this.parentNode.innerText='UNIQA';"></div>
+            <div class="partner-item"><img src="img/link4.png" alt="Link4" class="partner-logo" onerror="this.style.display='none'; this.parentNode.innerText='LINK4';"></div>
+            <div class="partner-item"><img src="img/compensa.png" alt="Compensa" class="partner-logo" onerror="this.style.display='none'; this.parentNode.innerText='COMPENSA';"></div>
+            <div class="partner-item"><img src="img/tuz.png" alt="TUZ Ubezpieczenia" class="partner-logo" onerror="this.style.display='none'; this.parentNode.innerText='TUZ';"></div>
+        </section>
+    </div>
+
+    <footer id="kontakt">
+        <h3 class="reveal">Zabezpiecz swój spokój</h3>
+        <p class="reveal">Ekspercka wycena zawsze za darmo.</p>
+        <p class="reveal" style="margin-top: 20px;">
+            <a href="mailto:twoje.ubezpieczenia24h@gmail.com" style="margin-right: 20px;">📧 twoje.ubezpieczenia24h@gmail.com</a>
+            <span style="color:#aaa;">|</span>
+            <span style="margin-left: 20px;">📞 <span class="ubezp-copyable-phone" onclick="copyToClipboard('500493086')">500 493 086</span></span>
+        </p>
+        <div class="copy reveal"><p>&copy; 2026 Ubezpieczenia Katarzyna Jarek. Klasa Premium.</p></div>
+    </footer>
+
+    <div id="ubezp-widget-container" style="position: fixed; bottom: 20px; right: 20px; z-index: 999999; font-family: 'Inter', sans-serif;">
+        <div id="ubezp-notif-bubble" class="ubezp-notification-bubble" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4px;">
+                <strong style="color: var(--text-h); font-size: 0.95rem;">🤖 Wirtualny Konsultant</strong>
+                <button onclick="closeNotificationBubble(event)" style="background: none; border: none; font-size: 16px; cursor: pointer; color: var(--text-muted); font-weight: bold; line-height: 1;">&times;</button>
+            </div>
+            <p id="ubezp-notif-text" style="margin: 0; line-height: 1.35;">Cześć! Szukasz oferty VIP lub najtańszego OC? Sprawdzę rynek w 3 minuty. 👇</p>
+        </div>
+        <button id="ubezp-open-btn" onclick="toggleUbezpChat()" style="width: 65px; height: 65px; border-radius: 50%; background: var(--navy-solid); border: 2px solid var(--gold); cursor: pointer; box-shadow: 0 10px 25px rgba(0,0,0,0.4); display: flex; justify-content: center; align-items: center; transition: transform 0.2s; padding: 0; overflow: hidden;">
+            <img src="image_b7ec8a.png" id="ubezp-main-btn-img" onerror="this.style.display='none'; document.getElementById('ubezp-btn-emoji-fallback').style.display='block'; this.setAttribute('data-failed', 'true');" style="width: 100%; height: 100%; object-fit: cover;" alt="Logo">
+            <span id="ubezp-btn-emoji-fallback" style="display: none; font-size: 28px; line-height: 1; color:#fff;">💬</span>
+        </button>
+        <div id="ubezp-chat-window" style="display: none; width: 380px; height: 550px; background: var(--bg-card); border-radius: 16px; box-shadow: 0 15px 40px var(--shadow-color); position: absolute; bottom: 85px; right: 0; flex-direction: column; overflow: hidden; border: 1px solid var(--border-color); transition: background-color 0.4s;">
+            <div style="background: var(--navy-solid); color: white; padding: 15px 20px; font-weight: bold; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--gold);">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 20px; line-height: 1;">🛡️</span>
+                    <span style="font-family:'Montserrat', sans-serif;">Doradztwo Premium</span>
+                    <span id="ubezp-status-indicator" class="ubezp-status-dot online"></span>
+                </div>
+                <button onclick="toggleUbezpChat()" style="background: none; border: none; color: white; font-size: 22px; cursor: pointer; font-weight: bold; line-height: 1; transition: color 0.3s;">&times;</button>
+            </div>
+            <div id="ubezp-chat-box" style="flex: 1; padding: 15px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; background: var(--bg-main); transition: background-color 0.4s;">
+                <div class="bot-msg" style="padding: 12px 16px; border-radius: 12px; max-width: 85%; line-height: 1.4; font-size: 0.9em; align-self: flex-start; border-top-left-radius: 2px; white-space: pre-line; box-shadow: 0 2px 5px var(--shadow-color);">
+                    🤖 <span id="ubezp-dynamic-greeting">Dzień dobry!</span> Jestem asystentem w prestiżowej agencji KJ Ubezpieczenia. 
+                    
+                    Wybierz szybki temat z menu lub napisz pytanie:
+                </div>
+                <div id="ubezp-quick-replies" style="display: flex; flex-direction: column; gap: 6px; margin-left: 30px; margin-top: 5px;">
+                    <button class="quick-reply-btn" onclick="triggerQuickReply('Kończy mi się polisa')" style="padding: 8px 14px; border-radius: 20px; font-size: 0.85em; text-align: left; cursor: pointer; font-weight: 700; transition: all 0.2s;">⏰ Kończy mi się polisa</button>
+                    <button class="quick-reply-btn" onclick="triggerQuickReply('Instrukcje w razie szkody')" style="padding: 8px 14px; border-radius: 20px; font-size: 0.85em; text-align: left; cursor: pointer; font-weight: 600; transition: all 0.2s;">🚨 Co zrobić w razie szkody?</button>
+                    <button class="quick-reply-btn" onclick="triggerQuickReply('Pokaż pełną ofertę')" style="padding: 8px 14px; border-radius: 20px; font-size: 0.85em; text-align: left; cursor: pointer; font-weight: 600; transition: all 0.2s;">📋 Pokaż pełną ofertę</button>
+                    <button class="quick-reply-btn" onclick="triggerQuickReply('Najczęstsze pytania FAQ')" style="padding: 8px 14px; border-radius: 20px; font-size: 0.85em; text-align: left; cursor: pointer; font-weight: 600; transition: all 0.2s;">🙋‍♂️ Najczęstsze pytania</button>
+                </div>
+            </div>
+            <div class="chat-input-area" style="display: flex; align-items: center; transition: background-color 0.4s;">
+                <button onclick="showQuickReplies()" title="Pokaż menu główne" style="background: transparent; color: var(--text-h); border: none; padding: 15px 12px; font-size: 0.85em; cursor: pointer; font-weight: 700; border-right: 1px solid var(--border-color); transition: color 0.3s;">📋 Menu</button>
+                <input type="text" id="ubezp-user-input" placeholder="Zadaj pytanie..." onkeypress="handleUbezpKeyPress(event)" style="flex: 1; padding: 15px; border: none; outline: none; font-size: 0.95em;">
+                <button onclick="sendUbezpMessage()" style="background: var(--navy-solid); color: var(--gold); border: none; padding: 15px 18px; font-weight: 800; cursor: pointer; transition: background 0.3s;">WYŚLIJ</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cookie-banner" class="cookie-banner">
+        <p>Dbamy o Twoją prywatność. Ta strona korzysta z plików cookies w celu zapewnienia prawidłowego działania oraz prowadzenia statystyk.</p>
+        <button onclick="acceptCookies()" class="cookie-btn">Akceptuję</button>
+    </div>
+
+    <script>
+    // JS - Zmiana Motywu (Light/Dark Mode)
+    function toggleTheme() {
+        const body = document.body;
+        const themeBtn = document.getElementById('theme-toggle');
+        body.classList.toggle('dark-theme');
+        
+        if (body.classList.contains('dark-theme')) {
+            localStorage.setItem('theme', 'dark');
+            themeBtn.innerText = '☀️';
+        } else {
+            localStorage.setItem('theme', 'light');
+            themeBtn.innerText = '🌙';
+        }
+    }
+    // Ustaw ikonę po wczytaniu na podstawie localStorage
+    document.addEventListener('DOMContentLoaded', () => {
+        if (document.body.classList.contains('dark-theme')) {
+            document.getElementById('theme-toggle').innerText = '☀️';
+        }
+    });
+
+    // Kalkulator OC
+    function calculateOC() {
+        const resultBox = document.getElementById('calc-result');
+        const loading = document.getElementById('calc-loading');
+        const finalBox = document.getElementById('calc-final');
+        const priceSpan = document.getElementById('calc-price');
+        resultBox.style.display = 'block';
+        loading.style.display = 'block';
+        finalBox.style.display = 'none';
+        setTimeout(() => {
+            const driverMult = parseFloat(document.getElementById('calc-driver').value);
+            const carMult = parseFloat(document.getElementById('calc-car').value);
+            const basePrice = 500;
+            let finalPrice = basePrice * driverMult * carMult;
+            finalPrice += Math.floor(Math.random() * 100) - 50;
+            priceSpan.innerText = Math.floor(finalPrice);
+            loading.style.display = 'none';
+            finalBox.style.display = 'block';
+        }, 1200);
+    }
+
+    // Zakładki
+    function openTab(evt, tabName) {
+        let i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) { tabcontent[i].style.display = "none"; tabcontent[i].classList.remove("active"); }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+        const activeTab = document.getElementById(tabName);
+        activeTab.style.display = "grid";
+        setTimeout(() => activeTab.classList.add("active"), 10);
+        evt.currentTarget.className += " active";
+    }
+
+    // Akordeon (FAQ)
+    function toggleAccordion(btn) {
+        btn.classList.toggle("active");
+        let content = btn.nextElementSibling;
+        if (content.style.maxHeight) { content.style.maxHeight = null; } else { content.style.maxHeight = content.scrollHeight + "px"; }
+    }
+
+    // Animacje Scroll i Liczniki
+    document.addEventListener("DOMContentLoaded", function() {
+        const reveals = document.querySelectorAll(".reveal");
+        const stats = document.querySelectorAll(".stat-num");
+        let animatedStats = false;
+        function revealOnScroll() {
+            let windowHeight = window.innerHeight;
+            let elementVisible = 100;
+            reveals.forEach(reveal => {
+                let elementTop = reveal.getBoundingClientRect().top;
+                if (elementTop < windowHeight - elementVisible) reveal.classList.add("active");
+            });
+            const statsContainer = document.querySelector('.stats-container');
+            if(statsContainer && !animatedStats) {
+                let statsTop = statsContainer.getBoundingClientRect().top;
+                if(statsTop < windowHeight - elementVisible) {
+                    animatedStats = true;
+                    stats.forEach(stat => {
+                        const target = +stat.getAttribute('data-target');
+                        const speed = 200;
+                        const spanHTML = stat.innerHTML.replace(/[0-9]/g, '');
+                        const updateCount = () => {
+                            const current = +stat.innerText.replace(/\D/g,'');
+                            const inc = target / speed;
+                            if (current < target) { stat.innerHTML = Math.ceil(current + inc) + spanHTML; setTimeout(updateCount, 15); } 
+                            else { stat.innerHTML = target + spanHTML; }
+                        };
+                        updateCount();
+                    });
+                }
+            }
+        }
+        window.addEventListener("scroll", revealOnScroll); revealOnScroll();
+    });
+
+    // Chatbot i Cookies
+    if (!localStorage.getItem("cookiesAccepted")) { document.getElementById("cookie-banner").style.display = "flex"; }
+    function acceptCookies() { localStorage.setItem("cookiesAccepted", "true"); document.getElementById("cookie-banner").style.display = "none"; }
+    function checkOfficeStatus() { const now = new Date(); const day = now.getDay(); const hour = now.getHours(); return (day >= 1 && day <= 5) && (hour >= 8 && hour < 16); }
+    function applyTimeGreeting() {
+        try {
+            const godzina = new Date().getHours();
+            const greetingSpan = document.getElementById('ubezp-dynamic-greeting');
+            const isOfficeOpen = checkOfficeStatus();
+            let greeting = (godzina >= 18 || godzina < 5) ? "Dobry wieczór!" : "Dzień dobry!";
+            if (!isOfficeOpen) { greeting += " Biuro jest zamknięte, ale system automatyczny działa 24/7."; }
+            if (greetingSpan) greetingSpan.innerText = greeting;
+            const dot = document.getElementById('ubezp-status-indicator');
+            const text = document.getElementById('ubezp-notif-text');
+            if (dot) {
+                if (isOfficeOpen) { dot.className = "ubezp-status-dot online"; } 
+                else { dot.className = "ubezp-status-dot offline"; if(text) text.innerText = "Biuro jest zamknięte, ale zostaw pytanie! Odpowiemy przy najbliższej okazji. 👇"; }
+            }
+        } catch(err) { console.error("Błąd", err); }
+    }
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', applyTimeGreeting); } else { applyTimeGreeting(); }
+    function toggleUbezpChat() {
+        try {
+            const chatWindow = document.getElementById('ubezp-chat-window');
+            const ubezpOpenBtn = document.getElementById('ubezp-open-btn');
+            const notifBubble = document.getElementById('ubezp-notif-bubble');
+            if (notifBubble) notifBubble.style.display = 'none';
+            if (chatWindow.style.display === 'none' || chatWindow.style.display === '') { chatWindow.style.display = 'flex'; ubezpOpenBtn.style.transform = 'scale(0.9)'; applyTimeGreeting(); } 
+            else { chatWindow.style.display = 'none'; ubezpOpenBtn.style.transform = 'scale(1)'; }
+        } catch(err) { console.error(err); }
+    }
+    function closeNotificationBubble(event) { event.stopPropagation(); const nb = document.getElementById('ubezp-notif-bubble'); if (nb) nb.style.display = 'none'; }
+    window.addEventListener('load', () => { setTimeout(() => { const cw = document.getElementById('ubezp-chat-window'); const nb = document.getElementById('ubezp-notif-bubble'); if (cw && cw.style.display !== 'flex' && nb) { nb.style.display = 'block'; } }, 6000); });
+    function handleUbezpKeyPress(event) { if (event.key === 'Enter') sendUbezpMessage(); }
+    function showQuickReplies() { generateDynamicButtons(["⏰ Kończy mi się polisa", "🚨 Instrukcje w razie szkody", "📋 Pokaż pełną ofertę", "🙋‍♂️ Najczęstsze pytania FAQ"]); }
+    function triggerQuickReply(text) { appendUbezpMsg(text, 'user'); processBotResponse(text); }
+    function copyToClipboard(text) { navigator.clipboard.writeText(text).then(() => { let toast = document.getElementById('ubezp-copy-toast'); if (!toast) { toast = document.createElement('div'); toast.id = 'ubezp-copy-toast'; toast.className = 'ubezp-copy-toast'; toast.innerText = "📋 Skopiowano numer: " + text; document.getElementById('ubezp-chat-window').appendChild(toast); setTimeout(() => { toast.remove(); }, 2000); } }).catch(err => { console.error('Błąd: ', err); }); }
+    function sendUbezpMessage() { const inputField = document.getElementById('ubezp-user-input'); if (!inputField) return; const msgText = inputField.value.trim(); if (msgText === '') return; appendUbezpMsg(msgText, 'user'); inputField.value = ''; processBotResponse(msgText); }
+    function processBotResponse(userInput) { const repliesDiv = document.getElementById('ubezp-quick-replies'); if (repliesDiv) repliesDiv.style.display = 'none'; showUbezpTypingIndicator(); setTimeout(() => { hideUbezpTypingIndicator(); const result = getUbezpBotReply(userInput); appendUbezpMsg(result.reply, 'bot'); if (result.buttons && result.buttons.length > 0) { generateDynamicButtons(result.buttons); } }, 1000); }
+    function showUbezpTypingIndicator() { const chatBox = document.getElementById('ubezp-chat-box'); if (!chatBox) return; const typingDiv = document.createElement('div'); typingDiv.id = 'ubezp-typing-block'; typingDiv.style.cssText = "padding: 10px 14px; border-radius: 12px; max-width: 85%; font-style: italic; font-size: 0.9em; margin-bottom: 10px;"; typingDiv.classList.add("bot-msg"); typingDiv.innerHTML = "🤖 Doradca pisze..."; chatBox.appendChild(typingDiv); chatBox.scrollTop = chatBox.scrollHeight; }
+    function hideUbezpTypingIndicator() { const indicator = document.getElementById('ubezp-typing-block'); if (indicator) indicator.remove(); }
+    function appendUbezpMsg(text, sender) { 
+        const chatBox = document.getElementById('ubezp-chat-box'); if (!chatBox) return; 
+        const msgDiv = document.createElement('div'); 
+        msgDiv.style.cssText = "padding: 12px 16px; border-radius: 12px; max-width: 85%; line-height: 1.5; font-size: 0.9em; white-space: pre-line; box-shadow: 0 2px 5px rgba(0,0,0,0.02); margin-bottom: 10px;"; 
+        if (sender === 'user') { msgDiv.classList.add("user-msg"); msgDiv.style.alignSelf = 'flex-end'; msgDiv.style.borderTopRightRadius = '2px'; msgDiv.innerText = text; } 
+        else { msgDiv.classList.add("bot-msg"); msgDiv.style.alignSelf = 'flex-start'; msgDiv.style.borderTopLeftRadius = '2px'; msgDiv.innerHTML = "🤖 " + text; } 
+        chatBox.appendChild(msgDiv); chatBox.scrollTop = chatBox.scrollHeight; 
+    }
+    function generateDynamicButtons(buttonsArray) { 
+        let repliesDiv = document.getElementById('ubezp-quick-replies'); const chatBox = document.getElementById('ubezp-chat-box'); 
+        if (!repliesDiv) { repliesDiv = document.createElement('div'); repliesDiv.id = 'ubezp-quick-replies'; repliesDiv.style.cssText = "display: flex; flex-direction: column; gap: 6px; margin-left: 30px; margin-top: 5px;"; } 
+        repliesDiv.innerHTML = ''; 
+        buttonsArray.forEach(btnText => { 
+            const btn = document.createElement('button'); btn.className = "quick-reply-btn";
+            btn.style.cssText = "padding: 8px 14px; border-radius: 20px; font-size: 0.85em; text-align: left; cursor: pointer; font-weight: 600; transition: all 0.2s;"; 
+            if(btnText.includes("Kończy mi się polisa") || btnText.includes("Instrukcje") || btnText.includes("Inna szkoda")) { btn.style.fontWeight = "700"; } 
+            const cleanText = btnText.replace(/[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD00-\uDFFF]/g, "").trim(); 
+            btn.onclick = () => triggerQuickReply(cleanText); btn.innerText = btnText; repliesDiv.appendChild(btn); 
+        }); 
+        repliesDiv.style.display = 'flex'; chatBox.appendChild(repliesDiv); chatBox.scrollTop = chatBox.scrollHeight; 
+    }
+    
+    const ubezpBotDatabase = {
+        przypominajka: { keywords: ['kończy mi się polisa', 'konczy mi sie polisa', 'przypominajka', 'termin polisy', 'koniec ubezpieczenia'], reply: "Pilnowanie terminów to nasza święta zasada. Dbamy o to, aby Twoja ochrona była ciągła i w najniższej cenie rynkowej.\n\nZa ile dni kończy się Twoje obecne ubezpieczenie?", buttons: ["⏳ Mniej niż 14 dni", "📅 Za około miesiąc", "🤷‍♂️ Ponad miesiąc / Nie pamiętam"] },
+        termin_14_dni: { keywords: ['mniej niż 14 dni', 'mniej niz 14 dni'], reply: "🔥 **Uwaga! To absolutnie idealny moment na zmianę!**\n\nTowarzystwa ubezpieczeniowe dają teraz najwyższe zniżki dla nowych klientów przechodzących z innych firm. Pozostanie w obecnym towarzystwie na kolejny rok bez weryfikacji rynku prawie zawsze oznacza wyższą składkę.\n\nZadzwoń teraz lub podaj dane kontaktowe – Pani Katarzyna sprawdzi dla Ciebie ceny w 12 firmach, zanim polisa automatycznie się odnowi:\n📞 Linia wyceny: <span class='ubezp-copyable-phone' onclick='copyToClipboard(\"500493086\")'>500 493 086</span>", buttons: ["💰 Chcę darmową wycenę polisy", "📋 Menu główne"] },
+        termin_miesiac: { keywords: ['za około miesiąc', 'za okolo miesiac'], reply: "👍 **Doskonały moment na rozeznanie rynku!**\n\nMasz bezpieczny zapas czasu, aby bez pośpiechu upolować najlepszą ofertę. Przygotujemy dla Ciebie rzetelne zestawienie z kilkunastu firm.\n\nCzy chcesz, abyśmy skontaktowali się z Tobą za dwa tygodnie z gotową ofertą, czy wolisz darmową kalkulację już dzisiaj?", buttons: ["📞 Poproszę o kontakt za 2 tygodnie", "💰 Chcę wycenę już teraz", "📋 Menu główne"] },
+        termin_daleko: { keywords: ['ponad miesiąc / nie pamiętam', 'ponad miesiac / nie pamietam', 'nie pamietam terminu'], reply: "Przeoczenie ostatecznego terminu polisy bywa bardzo kosztowne, a Ubezpieczeniowy Fundusz Gwarancyjny (UFG) rygorystycznie nakłada wysokie kary finansowe – nawet za 1 dzień zwłoki.\n\nSprawdźmy ryzyko. Wybierz rodzaj swojego pojazdu, aby uruchomić kalkulator aktualnych kar na rok 2026:", buttons: ["🚗 Samochód osobowy", "🚛 Samochód ciężarowy", "🏍️ Motocykl / Skuter"] },
+        kara_osobowy: { keywords: ['samochód osobowy', 'samochod osobowy'], reply: "🧮 **Kalkulator Kar UFG 2026 – Samochód Osobowy:**\n\n• Brak OC od 1 do 3 dni: **ok. 1 800 PLN**\n• Brak OC od 4 do 14 dni: **ok. 4 500 PLN**\n• Brak OC powyżej 14 dni: **ok. 9 000 PLN**\n\nNie ryzykuj utraty oszczędności. Porównamy oferty i upewnimy się, że zachowasz pełną ciągłość dokumentów. Skopiuj numer i zadzwoń po bezpieczną polisę: <span class='ubezp-copyable-phone' onclick='copyToClipboard(\"500493086\")'>500 493 086</span>.", buttons: ["💰 Chcę darmową wycenę polisy", "📋 Menu główne"] },
+        kara_ciezarowy: { keywords: ['samochód ciężarowy', 'samochod ciezarowy'], reply: "🧮 **Kalkulator Kar UFG 2026 – Samochód Ciężarowy/Autobus:**\n\n• Brak OC od 1 do 3 dni: **ok. 2 700 PLN**\n• Brak OC od 4 do 14 dni: **ok. 6 750 PLN**\n• Brak OC powyżej 14 dni: **ok. 13 500 PLN**\n\nKary dla pojazdów ciężarowych są drastyczne. Zgłoś pojazd do bezpiecznej, taniej wyceny pod numerem: <span class='ubezp-copyable-phone' onclick='copyToClipboard(\"500493086\")'>500 493 086</span>.", buttons: ["💰 Chcę darmową wycenę polisy", "📋 Menu główne"] },
+        kara_motocykl: { keywords: ['motocykl / skuter', 'motocykl skuter'], reply: "🧮 **Kalkulator Kar UFG 2026 – Jednoślady (Motocykl/Skuter):**\n\n• Brak OC od 1 do 3 dni: **ok. 300 PLN**\n• Brak OC od 4 do 14 dni: **ok. 750 PLN**\n• Brak OC powyżej 14 dni: **ok. 1 500 PLN**\n\nNawet przy mniejszych pojazdach kary przewyższają roczny koszt polisy. Zabezpiecz swój jednoślad już dziś: <span class='ubezp-copyable-phone' onclick='copyToClipboard(\"500493086\")'>500 493 086</span>.", buttons: ["💰 Chcę darmową wycenę polisy", "📋 Menu główne"] },
+        instrukcje_szkoda: { keywords: ['instrukcje w razie szkody', 'instrukcje szkoda', 'co zrobic w razie szkody', 'co zrobić w razie szkody', 'awaria', 'szkoda dom', 'zalanie', 'wichura', 'kradziez', 'wlamanie'], reply: "🚨 **Spokojnie, Pani Katarzyna pomoże Ci przejść przez cały proces likwidacji szkody.**\n\nCo dokładnie się stało? Wybierz kategorię zdarzenia, aby otrzymać natychmiastową instrukcję ratunkową:", buttons: ["🌪️ Wichura / Zdarzenie losowe", "💦 Zalanie (domu/sąsiada)", "💥 Miałem stłuczkę", "🔓 Kradzież / Włamanie"] },
+        oferta: { keywords: ['ofert', 'zakres', 'rodzaj', 'lista', 'jakie macie', 'pokaż', 'co oferu', 'co macie', 'co ubezpiecz', 'pokaż pełną ofertę', 'pokaz pelna oferte'], reply: "📋 Nasza pełna oferta VIP obejmuje:\n• 🚗 Komunikacyjne Premium\n• 🏠 Majątkowe dla domów i firm\n• 🚜 Rolnicze (Agro)\n• ❤️ Życiowe i zdrowotne\n\nWybierz obszar, który Cię interesuje w zakładkach na stronie, lub zadzwoń po poradę doradcy.", buttons: ["🚗 Komunikacyjne", "🏠 Dom i Mieszkanie", "🚜 Rolnicze (Agro)", "🎒 Szkolne NNW"] },
+        faq: { keywords: ['faq', 'pytania', 'odpowiedzi', 'niewiedza', 'jak to jest', 'szczegóły pyta', 'najczęstsze pytania faq', 'najczestsze pytania faq'], reply: "🙋‍♂️ **Najczęstsze pytania klientów agencji:**\n\n• **Zniżki z OC na AC**: Tak! Większość firm przyzna Ci zniżki na AC na podstawie bezszkodowej historii z ubezpieczenia OC.\n\n• **Kradzież z piwnicy**: Dobre ubezpieczenie domu chroni tzw. ruchomości lokatorskie w pomieszczeniach przynależnych (np. rower w piwnicy) od kradzieży z włamaniem.\n\n• **Zgubiony dowód rejestracyjny**: Polisę OC/AC wystawimy bez problemu na podstawie karty pojazdu lub starej polisy.", buttons: ["🚗 Komunikacyjne", "🏠 Dom i Mieszkanie", "📋 Menu główne"] }
+    };
+    function getUbezpBotReply(rawInput) {
+        const digitsOnly = rawInput.replace(/\s+/g, '');
+        if (/\b\d{11}\b/.test(digitsOnly)) { return { reply: "⚠️ **Ochrona danych (RODO):**\n\nProsimy **NIE przesyłać** numeru PESEL na czacie. Zadzwoń do eksperta, aby bezpiecznie sfinalizować wycenę: <span class='ubezp-copyable-phone' onclick='copyToClipboard(\"500493086\")'>500 493 086</span>.", buttons: ["📋 Menu główne"] }; }
+        const cleanInput = rawInput.toLowerCase().replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g,"").replace(/\s{2,}/g," ").trim();
+        let bestMatch = null; let maxMatches = 0;
+        for (const [intencja, data] of Object.entries(ubezpBotDatabase)) { let currentMatches = 0; data.keywords.forEach(keyword => { if (cleanInput.includes(keyword)) currentMatches++; }); if (currentMatches > maxMatches) { maxMatches = currentMatches; bestMatch = intencja; } }
+        if (bestMatch && maxMatches > 0) return ubezpBotDatabase[bestMatch];
+        if (cleanInput.includes('menu')) return { reply: "Główne menu asystenta:", buttons: ["⏰ Kończy mi się polisa", "🚨 Instrukcje w razie szkody", "📋 Pokaż pełną ofertę", "🙋‍♂️ Najczęstsze pytania FAQ"] };
+        return { reply: "Wybierz z poniższych opcji, aby kontynuować:", buttons: ["⏰ Kończy mi się polisa", "📋 Pokaż pełną ofertę", "🙋‍♂️ Najczęstsze pytania FAQ"] };
+    }
+    </script>
+</body>
+</html>
